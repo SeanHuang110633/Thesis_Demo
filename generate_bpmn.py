@@ -56,8 +56,8 @@ def make(version):
     for source,target,_ in flows:
       _,_,sx,sy,sw,sh=nodes[source]; _,_,tx,ty,tw,th=nodes[target]
       # Use explicit elbows for returning and branching paths.
-      if source=='Task_Revise': points=[(sx,sy+sh//2),(sx-105,sy+sh//2),(sx-105,sy-200),(120,sy-200)]
-      elif source=='Gateway_Finance' and target=='Task_NotifyApplicant': points=[(tx+tw,ty+th//2),(tx+tw,470),(sx+sw//2,470),(sx+sw//2,sy+sh)]
+      if source=='Task_Revise': points=[(sx,sy+sh//2),(175,sy+sh//2),(175,241)]
+      elif source=='Gateway_Finance' and target=='Task_NotifyApplicant': points=[(sx+sw//2,sy+sh),(sx+sw//2,470),(tx+tw,470),(tx+tw,ty+th//2)]
       elif target=='Task_NotifyApplicant': points=[(sx+sw//2,sy+sh),(sx+sw//2,sy+sh+50),(tx+tw//2,sy+sh+50),(tx+tw//2,ty)]
       elif target=='Task_Stock' and source=='Gateway_Finance': points=[(sx+sw//2,sy),(sx+sw//2,sy-70),(tx+tw//2,sy-70),(tx+tw//2,ty+th)]
       elif target=='Task_NotifyFinance': points=[(sx+sw//2,sy+sh),(sx+sw//2,ty+sh//2),(tx,ty+sh//2)]
